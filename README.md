@@ -1,22 +1,22 @@
-# Sportradar equity research
+# Sportradar equity research — final student edition
 
-Reproducible conditional equity valuation for Sportradar Group AG. **Research review draft, not an independently audited or published investment recommendation.** The reference market date is 24 December 2026.
+**Closed 27 December 2026. HOLD / NEUTRAL (low confidence); conditional 12-month target $12.50.** Reference close $13.67 on 24 December. See [final research conclusion](research/final_investment_conclusion.md) for the rating convention and limitations.
 
-## Run locally (Python 3.11+, standard library)
+## Reproduce the final valuation
+
+Python 3.11+, standard library:
 
 ```sh
-python validation_model.py
-python archived_method_a.py
+python phase12_model.py
 ```
 
-The first script reconstructs the Phase 1–9 working Method B and three joint stresses, historical/peer FCF arithmetic, original Method B base, and synthetic matched-payment equivalence. The second reproduces the withdrawn historical Method A scenarios. Local execution passed 19 arithmetic assertions and one invalid-rate guard for Method B, plus four archival arithmetic checks for Method A. The committed code blobs were verified against the locally executed files. These are replication checks, not validation of future economics.
+The final target is the working retained-economic-wealth equivalent rounded to $0.50, not a forecast of actual repurchase or dividend policy. Current DCF $11.43; ex-payout illustration $12.15; retention equivalent $12.57. The model uses EUR millions and USD/share. Local execution: 27 arithmetic assertions and 2 guards passed; no independent external assurance.
 
-## Research and limitations
+## Historical versions and source record
 
-See `research/phase_01_03_validation_gate.md`, the Phase 4–6 research notes, and `research/phase_07_09_validation.md`. All inputs are conditional. Cash flows are EUR millions and share prices are USD; scenarios are not probabilities. No confidential contract costs were invented. Remaining gates: actual rights payment schedules, S&P cash bridge, terminal economics, independent raw price history/global risk benchmark, exact excess cash and dilution, PM standalone economics, peer acquisition scope, actual risk-matched equivalence, independent review.
+- [Phase 11–12 audit](research/phase_11_12_audit.md)
+- [Phase 7–9 validation](research/phase_07_09_validation.md)
+- `validation_model.py` — prior conditional Method B
+- `archived_method_a.py` — withdrawn historical Method A
 
-The report uses a private working workbook and an approved report template; those documents and licensed artwork are not published here. No final rating or approved target.
-
-## Phase 11–12 update (conditional; supersedes prior working valuation)
-
-Run `python phase12_model.py` for the new scenario/reverse-DCF and forward wealth illustrations. 27 arithmetic assertions and two invalid-input guards passed locally, and the committed blob matched the local file. See `research/phase_11_12_audit.md`. The audit publication gate FAILS; no final recommendation and no Phase 13 approval. Previous scripts remain archival.
+Earlier research files and models are preserved. The publication audit gate remains failed, but the educational project is closed with explicit uncertainties. No private worksheets, personal data or issuer cover artwork are published in this public repository.
