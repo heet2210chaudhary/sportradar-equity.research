@@ -1,20 +1,18 @@
 # Sportradar equity research
 
-Institutional equity research, financial modelling, DCF, reverse DCF and quantitative analysis of Sportradar Group AG using Python.
+Reproducible conditional equity valuation for Sportradar Group AG. **Research review draft, not an independently audited or published investment recommendation.** The reference market date is 24 December 2026.
 
-**Work in progress — not a published investment recommendation.** Method B (operating obligations) is the provisional primary framework. Method A (debt-like rights) remains a methodological cross-check.
-
-## Run locally
-
-Python 3.11+, no third-party dependencies for the core engine.
+## Run locally (Python 3.11+, standard library)
 
 ```sh
-python -m unittest discover -s tests -v
-python -m src.run
+python validation_model.py
+python archived_method_a.py
 ```
 
-The model takes dated public financial inputs and analyst-selected assumptions. Run output is JSON; generated files are ignored by Git. Cash flows are EUR millions; share values are USD. All assumptions are conditional, not management guidance.
+The first script reconstructs the Phase 1–9 working Method B and three joint stresses, historical/peer FCF arithmetic, original Method B base, and synthetic matched-payment equivalence. The second reproduces the withdrawn historical Method A scenarios. Local execution passed 19 arithmetic assertions and one invalid-rate guard for Method B, plus four archival arithmetic checks for Method A. The committed code blobs were verified against the locally executed files. These are replication checks, not validation of future economics.
 
-## Publication gate
+## Research and limitations
 
-Before publication: reconcile rights cash flows and credit FOCF, rebuild contract-year economics, validate cash/share count and risk estimates, compare equivalent economic treatments, independently audit and produce the final report. No private spreadsheet URLs, source PDFs, personal information or licensed cover artwork are included in this public repository.
+See `research/phase_01_03_validation_gate.md`, the Phase 4–6 research notes, and `research/phase_07_09_validation.md`. All inputs are conditional. Cash flows are EUR millions and share prices are USD; scenarios are not probabilities. No confidential contract costs were invented. Remaining gates: actual rights payment schedules, S&P cash bridge, terminal economics, independent raw price history/global risk benchmark, exact excess cash and dilution, PM standalone economics, peer acquisition scope, actual risk-matched equivalence, independent review.
+
+The report uses a private working workbook and an approved report template; those documents and licensed artwork are not published here. No final rating or approved target.
