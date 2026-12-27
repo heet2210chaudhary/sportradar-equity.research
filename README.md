@@ -16,3 +16,7 @@ The first script reconstructs the Phase 1–9 working Method B and three joint s
 See `research/phase_01_03_validation_gate.md`, the Phase 4–6 research notes, and `research/phase_07_09_validation.md`. All inputs are conditional. Cash flows are EUR millions and share prices are USD; scenarios are not probabilities. No confidential contract costs were invented. Remaining gates: actual rights payment schedules, S&P cash bridge, terminal economics, independent raw price history/global risk benchmark, exact excess cash and dilution, PM standalone economics, peer acquisition scope, actual risk-matched equivalence, independent review.
 
 The report uses a private working workbook and an approved report template; those documents and licensed artwork are not published here. No final rating or approved target.
+
+## Phase 11–12 update (conditional; supersedes prior working valuation)
+
+Run `python phase12_model.py` for the new scenario/reverse-DCF and forward wealth illustrations. 27 arithmetic assertions and two invalid-input guards passed locally, and the committed blob matched the local file. See `research/phase_11_12_audit.md`. The audit publication gate FAILS; no final recommendation and no Phase 13 approval. Previous scripts remain archival.
